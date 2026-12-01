@@ -4,19 +4,21 @@ CryptoTrack is a cryptocurrency tracking iOS application built with Swift, UIKit
 
 The application combines reactive data flows, a repository layer for networking and persistence, and modular VIPER architecture for feature development.
 
-> **Paper trading only.** Trading features are planned and will use simulated balances and orders. No real funds or exchange execution are involved.
+> **Paper trading only.** All trading is simulated, using virtual balances and locally recorded orders. No real funds or exchange execution are involved.
 
 ## Features
 
 | Screen | Status | Capabilities |
 | --- | --- | --- |
-| **Markets** | Available | Paginated market data, request cancellation, and reactive watchlist controls |
-| **Watchlist** | Available | Core Data persistence, drag-to-reorder, and offline quote display |
-| **Coin Detail** | Available | Custom price chart, scrub-to-inspect interaction, and 24-hour / 7-day ranges |
-| **News** | Available | Cryptocurrency news feed |
-| **Trade** | Available | Simulated market orders, `Decimal` arithmetic, duplicate-order protection, and success feedback |
-| **Portfolio** | Available | Simulated cash balance, holdings valuation, unrealized profit and loss, and order history |
+| **Markets** | Implemented | Paginated market data, request cancellation, and reactive watchlist controls |
+| **Watchlist** | Implemented | Core Data persistence, drag-to-reorder, and offline quote display |
+| **Coin Detail** | Implemented | Custom price chart, scrub-to-inspect interaction, and 24-hour / 7-day ranges |
+| **News** | Implemented | Cryptocurrency news feed |
+| **Trade** | Implemented | Simulated market orders, `Decimal` arithmetic, duplicate-order protection, and success feedback |
+| **Portfolio** | Implemented | Simulated cash balance, holdings valuation, unrealized profit and loss, and order history |
 | **Apple Watch** | Planned | SwiftUI watchlist snapshots synchronized through WatchConnectivity |
+
+*Status* indicates implemented functionality. The simulated trading and portfolio flows have not yet been exercised end-to-end on a device; expected behavior is defined by the [Verification](#verification) checklist.
 
 ## Technology
 
@@ -100,7 +102,7 @@ Dependencies are managed with CocoaPods. The `Pods/` directory is excluded from 
 
 ### 1. Configure dependencies
 
-Ensure the application target in your `Podfile` includes:
+A `Podfile` is included at the repository root:
 
 ```ruby
 pod 'RxSwift', '6.5.0'
@@ -108,11 +110,10 @@ pod 'RxCocoa', '6.5.0'
 pod 'RxDataSources'
 pod 'Kingfisher'
 pod 'Alamofire'
+pod 'lottie-ios'
 ```
 
-`RxDataSources` provides the `Differentiator` module used by the networking layer.
-
-Price charts are rendered by `CustomViews/Charts/PriceChartView.swift`; the `Charts` pod is not required.
+`RxDataSources` provides the `Differentiator` module used by the networking layer. `lottie-ios` powers the order-confirmation animation; when no `success.json` is bundled, a Core Animation checkmark is shown instead. The `Charts` pod is not required — price charts are rendered by `CustomViews/Charts/PriceChartView.swift`.
 
 ### 2. Install dependencies
 
@@ -137,6 +138,19 @@ open CryptoApp.xcworkspace
 ```
 
 Build and run the application from Xcode.
+
+## Verification
+
+The simulated trading and portfolio features are implemented but should be confirmed locally before being relied upon. Running the app, the expected behavior is:
+
+- [ ] A buy order and a sell order each fill and display confirmation feedback.
+- [ ] An order exceeding available cash is rejected (insufficient funds), leaving the balance unchanged.
+- [ ] A sell exceeding the held quantity is rejected (insufficient holdings).
+- [ ] An order placed against a quote older than 60 seconds is rejected (stale quote).
+- [ ] Resubmitting the same `clientOrderID` returns the existing order and does not charge twice.
+- [ ] Holdings, cash balance, and order history persist after terminating and relaunching the app.
+- [ ] The Portfolio screen updates its cash, holdings value, unrealized P/L, and history after each fill.
+- [ ] Transaction feedback plays correctly with Reduce Motion enabled.
 
 ## Data Sources
 
