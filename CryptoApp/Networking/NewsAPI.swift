@@ -35,7 +35,12 @@ extension NewsAPI: NewsAPISettings {
     var apiKey: String {
         return "&apiKey=YOUR_NEWSAPI_KEY"
     }
-    
+
+    /// True once a real key has replaced the placeholder.
+    var isAPIKeyConfigured: Bool {
+        !apiKey.contains("YOUR_NEWSAPI_KEY") && !apiKey.isEmpty
+    }
+
     func getNews(page: Int) -> String {
         return "\(scheme)://\(host)\(path)\(parameterPage)\(page)\(apiKey)"
     }
