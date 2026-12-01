@@ -7,6 +7,27 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		188C46FC08351C7BF34E3583 /* WatchlistInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07ABDF9A71BE271DF35FD94B /* WatchlistInteractor.swift */; };
+		1AC7EC260A756FD0DF1B4F00 /* PortfolioViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDBE4D59626F7BC5A50374E3 /* PortfolioViewController.swift */; };
+		267F2DD92F878BB70F92976D /* WatchlistModuleBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 985CD893E76F594635ABF7C2 /* WatchlistModuleBuilder.swift */; };
+		36380C74F5F08EC066B3ED69 /* TradePresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 117C4CD2455214759E37494F /* TradePresenter.swift */; };
+		3A2E615D978B4BC1242DE715 /* PriceChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7047A136ADC8B308CDD93300 /* PriceChartView.swift */; };
+		3E76A42419370CD354BD83B4 /* WatchlistContracts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D638B119010CD91313A76F6 /* WatchlistContracts.swift */; };
+		6CEC097B40803B7D107770B2 /* TradeInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3158FCF4420CF4E77F01F00E /* TradeInteractor.swift */; };
+		728A0428E58100FDD21CB759 /* WatchlistRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FF92AB04EEE21D5F0E8B884 /* WatchlistRepository.swift */; };
+		787412AC768CA1B331A3B568 /* ManagedObjects.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8922389DCCF47C58740260DF /* ManagedObjects.swift */; };
+		79AE3609E4CB4E63814B6170 /* PortfolioModuleBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61F50C8F5D6AFE3DAFBC649E /* PortfolioModuleBuilder.swift */; };
+		7B522A0228DB70819AF41FB9 /* TradeContracts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FBDA7F7C921A9447E4282F4 /* TradeContracts.swift */; };
+		7D6D4CE3616B34076880997D /* TradeRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35BE3A324922BA8D5384FA92 /* TradeRouter.swift */; };
+		7E08135205875290A18586CF /* TradingModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34AD04EEDEA07C2309F9174A /* TradingModels.swift */; };
+		82DC098FDF1B8A5E0A9756B7 /* WatchlistViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BC15FB1B9D24D13B68D725B /* WatchlistViewController.swift */; };
+		87B4CB81E41D5C9CB5F0286C /* TradeModuleBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 896CEF7C6741A33E249BFCC1 /* TradeModuleBuilder.swift */; };
+		9A02AB93F4A3657F25A312B9 /* TransactionSuccessView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04C26E100A1E975352F72B4B /* TransactionSuccessView.swift */; };
+		A5D213EDFA60FE2B52E5EC94 /* TradingRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDB4DAC97864EA81BC3E29C1 /* TradingRepository.swift */; };
+		A6EDBEB1BA9C2C1F73A8BD90 /* TradeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F3D677BC07278F4290F7221 /* TradeViewController.swift */; };
+		B316D1938CF402470DC7031D /* WatchlistPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4044542C37424E2EBFFF6E52 /* WatchlistPresenter.swift */; };
+		B8B4890D330C8F68265511CA /* ChartGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = F76BF0B40EBFBB4D44FC4CEA /* ChartGeometry.swift */; };
+		BD2B663E1E40AABCFC2A75BD /* WatchlistCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = A122D491EDB8170985CFD065 /* WatchlistCell.swift */; };
 		C95215D7282BC294008360EB /* CryptoNewsPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C95215D6282BC294008360EB /* CryptoNewsPresentation.swift */; };
 		C95215DA282BC2DB008360EB /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = C95215D9282BC2DB008360EB /* Extensions.swift */; };
 		C95215DC282BC30D008360EB /* Activity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C95215DB282BC30D008360EB /* Activity.swift */; };
@@ -35,39 +56,44 @@
 		C9B6D108282D785F00DECB6C /* UIHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9B6D107282D785F00DECB6C /* UIHelper.swift */; };
 		C9B6D10D282E4A3300DECB6C /* CryptoCoinsListDetailVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9B6D10C282E4A3300DECB6C /* CryptoCoinsListDetailVC.swift */; };
 		CB009B24B3799603856FB6D3 /* Pods_CryptoApp.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 00171D8AA58CF8A90DA5D782 /* Pods_CryptoApp.framework */; };
-		FDD8CAA173F3BC84D5E7641F /* CoreDataStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8005E6A758F8F187F23D078E /* CoreDataStack.swift */; };
-		787412AC768CA1B331A3B568 /* ManagedObjects.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8922389DCCF47C58740260DF /* ManagedObjects.swift */; };
-		728A0428E58100FDD21CB759 /* WatchlistRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FF92AB04EEE21D5F0E8B884 /* WatchlistRepository.swift */; };
-		3E76A42419370CD354BD83B4 /* WatchlistContracts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D638B119010CD91313A76F6 /* WatchlistContracts.swift */; };
-		188C46FC08351C7BF34E3583 /* WatchlistInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07ABDF9A71BE271DF35FD94B /* WatchlistInteractor.swift */; };
-		B316D1938CF402470DC7031D /* WatchlistPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4044542C37424E2EBFFF6E52 /* WatchlistPresenter.swift */; };
-		EB919C55FFF5A1AC1F5FBAED /* WatchlistRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62C900FD97B96841D0BD40CB /* WatchlistRouter.swift */; };
-		267F2DD92F878BB70F92976D /* WatchlistModuleBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 985CD893E76F594635ABF7C2 /* WatchlistModuleBuilder.swift */; };
-		82DC098FDF1B8A5E0A9756B7 /* WatchlistViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BC15FB1B9D24D13B68D725B /* WatchlistViewController.swift */; };
-		BD2B663E1E40AABCFC2A75BD /* WatchlistCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = A122D491EDB8170985CFD065 /* WatchlistCell.swift */; };
-		B8B4890D330C8F68265511CA /* ChartGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = F76BF0B40EBFBB4D44FC4CEA /* ChartGeometry.swift */; };
-		3A2E615D978B4BC1242DE715 /* PriceChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7047A136ADC8B308CDD93300 /* PriceChartView.swift */; };
-		7E08135205875290A18586CF /* TradingModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34AD04EEDEA07C2309F9174A /* TradingModels.swift */; };
-		A5D213EDFA60FE2B52E5EC94 /* TradingRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDB4DAC97864EA81BC3E29C1 /* TradingRepository.swift */; };
-		9A02AB93F4A3657F25A312B9 /* TransactionSuccessView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04C26E100A1E975352F72B4B /* TransactionSuccessView.swift */; };
-		7B522A0228DB70819AF41FB9 /* TradeContracts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FBDA7F7C921A9447E4282F4 /* TradeContracts.swift */; };
-		6CEC097B40803B7D107770B2 /* TradeInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3158FCF4420CF4E77F01F00E /* TradeInteractor.swift */; };
-		36380C74F5F08EC066B3ED69 /* TradePresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 117C4CD2455214759E37494F /* TradePresenter.swift */; };
-		A6EDBEB1BA9C2C1F73A8BD90 /* TradeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F3D677BC07278F4290F7221 /* TradeViewController.swift */; };
-		7D6D4CE3616B34076880997D /* TradeRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35BE3A324922BA8D5384FA92 /* TradeRouter.swift */; };
-		87B4CB81E41D5C9CB5F0286C /* TradeModuleBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 896CEF7C6741A33E249BFCC1 /* TradeModuleBuilder.swift */; };
 		D669F5147C884E2717D3B4BE /* PortfolioContracts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E5A862FDEDF8E3F2F8B9215 /* PortfolioContracts.swift */; };
-		FF31CB2DCD2E2ECC7650BEB2 /* PortfolioInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 894140EB12EA103BABBD7904 /* PortfolioInteractor.swift */; };
+		EB919C55FFF5A1AC1F5FBAED /* WatchlistRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62C900FD97B96841D0BD40CB /* WatchlistRouter.swift */; };
 		F893A0CA0E498A3BB018AAAD /* PortfolioPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 843E584461461F55FFC8258B /* PortfolioPresenter.swift */; };
+		FDD8CAA173F3BC84D5E7641F /* CoreDataStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8005E6A758F8F187F23D078E /* CoreDataStack.swift */; };
 		FE111C446C2F5348CEC75724 /* PortfolioSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E7668E47D40FB115C190DB1 /* PortfolioSummaryView.swift */; };
-		1AC7EC260A756FD0DF1B4F00 /* PortfolioViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDBE4D59626F7BC5A50374E3 /* PortfolioViewController.swift */; };
-		79AE3609E4CB4E63814B6170 /* PortfolioModuleBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61F50C8F5D6AFE3DAFBC649E /* PortfolioModuleBuilder.swift */; };
+		FF31CB2DCD2E2ECC7650BEB2 /* PortfolioInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 894140EB12EA103BABBD7904 /* PortfolioInteractor.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		00171D8AA58CF8A90DA5D782 /* Pods_CryptoApp.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_CryptoApp.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		04C26E100A1E975352F72B4B /* TransactionSuccessView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionSuccessView.swift; sourceTree = "<group>"; };
+		07ABDF9A71BE271DF35FD94B /* WatchlistInteractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchlistInteractor.swift; sourceTree = "<group>"; };
+		0F3D677BC07278F4290F7221 /* TradeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradeViewController.swift; sourceTree = "<group>"; };
+		0FBDA7F7C921A9447E4282F4 /* TradeContracts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradeContracts.swift; sourceTree = "<group>"; };
+		117C4CD2455214759E37494F /* TradePresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradePresenter.swift; sourceTree = "<group>"; };
+		3158FCF4420CF4E77F01F00E /* TradeInteractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradeInteractor.swift; sourceTree = "<group>"; };
+		34AD04EEDEA07C2309F9174A /* TradingModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradingModels.swift; sourceTree = "<group>"; };
+		35BE3A324922BA8D5384FA92 /* TradeRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradeRouter.swift; sourceTree = "<group>"; };
+		3D638B119010CD91313A76F6 /* WatchlistContracts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchlistContracts.swift; sourceTree = "<group>"; };
+		4044542C37424E2EBFFF6E52 /* WatchlistPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchlistPresenter.swift; sourceTree = "<group>"; };
+		61F50C8F5D6AFE3DAFBC649E /* PortfolioModuleBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortfolioModuleBuilder.swift; sourceTree = "<group>"; };
+		62C900FD97B96841D0BD40CB /* WatchlistRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchlistRouter.swift; sourceTree = "<group>"; };
+		6E5A862FDEDF8E3F2F8B9215 /* PortfolioContracts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortfolioContracts.swift; sourceTree = "<group>"; };
+		6E7668E47D40FB115C190DB1 /* PortfolioSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortfolioSummaryView.swift; sourceTree = "<group>"; };
+		7047A136ADC8B308CDD93300 /* PriceChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PriceChartView.swift; sourceTree = "<group>"; };
 		7C24E687D1D84A9CFEDD7177 /* Pods-CryptoApp.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-CryptoApp.release.xcconfig"; path = "Target Support Files/Pods-CryptoApp/Pods-CryptoApp.release.xcconfig"; sourceTree = "<group>"; };
+		8005E6A758F8F187F23D078E /* CoreDataStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataStack.swift; sourceTree = "<group>"; };
+		843E584461461F55FFC8258B /* PortfolioPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortfolioPresenter.swift; sourceTree = "<group>"; };
+		8922389DCCF47C58740260DF /* ManagedObjects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManagedObjects.swift; sourceTree = "<group>"; };
+		894140EB12EA103BABBD7904 /* PortfolioInteractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortfolioInteractor.swift; sourceTree = "<group>"; };
+		896CEF7C6741A33E249BFCC1 /* TradeModuleBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradeModuleBuilder.swift; sourceTree = "<group>"; };
+		985CD893E76F594635ABF7C2 /* WatchlistModuleBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchlistModuleBuilder.swift; sourceTree = "<group>"; };
+		9BC15FB1B9D24D13B68D725B /* WatchlistViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchlistViewController.swift; sourceTree = "<group>"; };
 		9F6DE405F2400AEE5BFBF99D /* Pods-CryptoApp.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-CryptoApp.debug.xcconfig"; path = "Target Support Files/Pods-CryptoApp/Pods-CryptoApp.debug.xcconfig"; sourceTree = "<group>"; };
+		9FF92AB04EEE21D5F0E8B884 /* WatchlistRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchlistRepository.swift; sourceTree = "<group>"; };
+		A122D491EDB8170985CFD065 /* WatchlistCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchlistCell.swift; sourceTree = "<group>"; };
+		BDB4DAC97864EA81BC3E29C1 /* TradingRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradingRepository.swift; sourceTree = "<group>"; };
+		BDBE4D59626F7BC5A50374E3 /* PortfolioViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortfolioViewController.swift; sourceTree = "<group>"; };
 		C95215D6282BC294008360EB /* CryptoNewsPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoNewsPresentation.swift; sourceTree = "<group>"; };
 		C95215D9282BC2DB008360EB /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
 		C95215DB282BC30D008360EB /* Activity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Activity.swift; sourceTree = "<group>"; };
@@ -97,33 +123,7 @@
 		C9AB8DC3282EAC6B00BF624A /* NewsAPISettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsAPISettings.swift; sourceTree = "<group>"; };
 		C9B6D107282D785F00DECB6C /* UIHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIHelper.swift; sourceTree = "<group>"; };
 		C9B6D10C282E4A3300DECB6C /* CryptoCoinsListDetailVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoCoinsListDetailVC.swift; sourceTree = "<group>"; };
-		8005E6A758F8F187F23D078E /* CoreDataStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataStack.swift; sourceTree = "<group>"; };
-		8922389DCCF47C58740260DF /* ManagedObjects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManagedObjects.swift; sourceTree = "<group>"; };
-		9FF92AB04EEE21D5F0E8B884 /* WatchlistRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchlistRepository.swift; sourceTree = "<group>"; };
-		3D638B119010CD91313A76F6 /* WatchlistContracts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchlistContracts.swift; sourceTree = "<group>"; };
-		07ABDF9A71BE271DF35FD94B /* WatchlistInteractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchlistInteractor.swift; sourceTree = "<group>"; };
-		4044542C37424E2EBFFF6E52 /* WatchlistPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchlistPresenter.swift; sourceTree = "<group>"; };
-		62C900FD97B96841D0BD40CB /* WatchlistRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchlistRouter.swift; sourceTree = "<group>"; };
-		985CD893E76F594635ABF7C2 /* WatchlistModuleBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchlistModuleBuilder.swift; sourceTree = "<group>"; };
-		9BC15FB1B9D24D13B68D725B /* WatchlistViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchlistViewController.swift; sourceTree = "<group>"; };
-		A122D491EDB8170985CFD065 /* WatchlistCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchlistCell.swift; sourceTree = "<group>"; };
 		F76BF0B40EBFBB4D44FC4CEA /* ChartGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChartGeometry.swift; sourceTree = "<group>"; };
-		7047A136ADC8B308CDD93300 /* PriceChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PriceChartView.swift; sourceTree = "<group>"; };
-		34AD04EEDEA07C2309F9174A /* TradingModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradingModels.swift; sourceTree = "<group>"; };
-		BDB4DAC97864EA81BC3E29C1 /* TradingRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradingRepository.swift; sourceTree = "<group>"; };
-		04C26E100A1E975352F72B4B /* TransactionSuccessView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionSuccessView.swift; sourceTree = "<group>"; };
-		0FBDA7F7C921A9447E4282F4 /* TradeContracts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradeContracts.swift; sourceTree = "<group>"; };
-		3158FCF4420CF4E77F01F00E /* TradeInteractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradeInteractor.swift; sourceTree = "<group>"; };
-		117C4CD2455214759E37494F /* TradePresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradePresenter.swift; sourceTree = "<group>"; };
-		0F3D677BC07278F4290F7221 /* TradeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradeViewController.swift; sourceTree = "<group>"; };
-		35BE3A324922BA8D5384FA92 /* TradeRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradeRouter.swift; sourceTree = "<group>"; };
-		896CEF7C6741A33E249BFCC1 /* TradeModuleBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradeModuleBuilder.swift; sourceTree = "<group>"; };
-		6E5A862FDEDF8E3F2F8B9215 /* PortfolioContracts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortfolioContracts.swift; sourceTree = "<group>"; };
-		894140EB12EA103BABBD7904 /* PortfolioInteractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortfolioInteractor.swift; sourceTree = "<group>"; };
-		843E584461461F55FFC8258B /* PortfolioPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortfolioPresenter.swift; sourceTree = "<group>"; };
-		6E7668E47D40FB115C190DB1 /* PortfolioSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortfolioSummaryView.swift; sourceTree = "<group>"; };
-		BDBE4D59626F7BC5A50374E3 /* PortfolioViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortfolioViewController.swift; sourceTree = "<group>"; };
-		61F50C8F5D6AFE3DAFBC649E /* PortfolioModuleBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortfolioModuleBuilder.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -138,6 +138,43 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		0AE5BA488E31535F6E7976BB /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				BDB4DAC97864EA81BC3E29C1 /* TradingRepository.swift */,
+				8005E6A758F8F187F23D078E /* CoreDataStack.swift */,
+				8922389DCCF47C58740260DF /* ManagedObjects.swift */,
+				9FF92AB04EEE21D5F0E8B884 /* WatchlistRepository.swift */,
+			);
+			path = Persistence;
+			sourceTree = "<group>";
+		};
+		15B60BE9ABCD6A78E8F94891 /* Trade */ = {
+			isa = PBXGroup;
+			children = (
+				0FBDA7F7C921A9447E4282F4 /* TradeContracts.swift */,
+				3158FCF4420CF4E77F01F00E /* TradeInteractor.swift */,
+				117C4CD2455214759E37494F /* TradePresenter.swift */,
+				0F3D677BC07278F4290F7221 /* TradeViewController.swift */,
+				35BE3A324922BA8D5384FA92 /* TradeRouter.swift */,
+				896CEF7C6741A33E249BFCC1 /* TradeModuleBuilder.swift */,
+			);
+			path = Trade;
+			sourceTree = "<group>";
+		};
+		38351CD4BA293C5766F9C8ED /* Portfolio */ = {
+			isa = PBXGroup;
+			children = (
+				6E5A862FDEDF8E3F2F8B9215 /* PortfolioContracts.swift */,
+				894140EB12EA103BABBD7904 /* PortfolioInteractor.swift */,
+				843E584461461F55FFC8258B /* PortfolioPresenter.swift */,
+				6E7668E47D40FB115C190DB1 /* PortfolioSummaryView.swift */,
+				BDBE4D59626F7BC5A50374E3 /* PortfolioViewController.swift */,
+				61F50C8F5D6AFE3DAFBC649E /* PortfolioModuleBuilder.swift */,
+			);
+			path = Portfolio;
+			sourceTree = "<group>";
+		};
 		56D1BCD2A6FEF14A23ECEFB0 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
@@ -147,12 +184,34 @@
 			path = Pods;
 			sourceTree = "<group>";
 		};
+		7B3F1782AD50F17ED111BB47 /* Feedback */ = {
+			isa = PBXGroup;
+			children = (
+				04C26E100A1E975352F72B4B /* TransactionSuccessView.swift */,
+			);
+			path = Feedback;
+			sourceTree = "<group>";
+		};
 		887B00C257E5AF33CD286C05 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
 				00171D8AA58CF8A90DA5D782 /* Pods_CryptoApp.framework */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		88AE715DB9247D491D4E27EE /* Watchlist */ = {
+			isa = PBXGroup;
+			children = (
+				3D638B119010CD91313A76F6 /* WatchlistContracts.swift */,
+				07ABDF9A71BE271DF35FD94B /* WatchlistInteractor.swift */,
+				4044542C37424E2EBFFF6E52 /* WatchlistPresenter.swift */,
+				62C900FD97B96841D0BD40CB /* WatchlistRouter.swift */,
+				985CD893E76F594635ABF7C2 /* WatchlistModuleBuilder.swift */,
+				9BC15FB1B9D24D13B68D725B /* WatchlistViewController.swift */,
+				E63F9C6B6BAAB3546803E5E1 /* Cell */,
+			);
+			path = Watchlist;
 			sourceTree = "<group>";
 		};
 		C95215D8282BC2A8008360EB /* Helper */ = {
@@ -327,31 +386,6 @@
 			path = CryptoCoinsDetail;
 			sourceTree = "<group>";
 		};
-		0AE5BA488E31535F6E7976BB /* Persistence */ = {
-			isa = PBXGroup;
-			children = (
-				BDB4DAC97864EA81BC3E29C1 /* TradingRepository.swift */,
-				8005E6A758F8F187F23D078E /* CoreDataStack.swift */,
-				8922389DCCF47C58740260DF /* ManagedObjects.swift */,
-				9FF92AB04EEE21D5F0E8B884 /* WatchlistRepository.swift */,
-			);
-			path = Persistence;
-			sourceTree = "<group>";
-		};
-		88AE715DB9247D491D4E27EE /* Watchlist */ = {
-			isa = PBXGroup;
-			children = (
-				3D638B119010CD91313A76F6 /* WatchlistContracts.swift */,
-				07ABDF9A71BE271DF35FD94B /* WatchlistInteractor.swift */,
-				4044542C37424E2EBFFF6E52 /* WatchlistPresenter.swift */,
-				62C900FD97B96841D0BD40CB /* WatchlistRouter.swift */,
-				985CD893E76F594635ABF7C2 /* WatchlistModuleBuilder.swift */,
-				9BC15FB1B9D24D13B68D725B /* WatchlistViewController.swift */,
-				E63F9C6B6BAAB3546803E5E1 /* Cell */,
-			);
-			path = Watchlist;
-			sourceTree = "<group>";
-		};
 		E63F9C6B6BAAB3546803E5E1 /* Cell */ = {
 			isa = PBXGroup;
 			children = (
@@ -367,40 +401,6 @@
 				7047A136ADC8B308CDD93300 /* PriceChartView.swift */,
 			);
 			path = Charts;
-			sourceTree = "<group>";
-		};
-		7B3F1782AD50F17ED111BB47 /* Feedback */ = {
-			isa = PBXGroup;
-			children = (
-				04C26E100A1E975352F72B4B /* TransactionSuccessView.swift */,
-			);
-			path = Feedback;
-			sourceTree = "<group>";
-		};
-		15B60BE9ABCD6A78E8F94891 /* Trade */ = {
-			isa = PBXGroup;
-			children = (
-				0FBDA7F7C921A9447E4282F4 /* TradeContracts.swift */,
-				3158FCF4420CF4E77F01F00E /* TradeInteractor.swift */,
-				117C4CD2455214759E37494F /* TradePresenter.swift */,
-				0F3D677BC07278F4290F7221 /* TradeViewController.swift */,
-				35BE3A324922BA8D5384FA92 /* TradeRouter.swift */,
-				896CEF7C6741A33E249BFCC1 /* TradeModuleBuilder.swift */,
-			);
-			path = Trade;
-			sourceTree = "<group>";
-		};
-		38351CD4BA293C5766F9C8ED /* Portfolio */ = {
-			isa = PBXGroup;
-			children = (
-				6E5A862FDEDF8E3F2F8B9215 /* PortfolioContracts.swift */,
-				894140EB12EA103BABBD7904 /* PortfolioInteractor.swift */,
-				843E584461461F55FFC8258B /* PortfolioPresenter.swift */,
-				6E7668E47D40FB115C190DB1 /* PortfolioSummaryView.swift */,
-				BDBE4D59626F7BC5A50374E3 /* PortfolioViewController.swift */,
-				61F50C8F5D6AFE3DAFBC649E /* PortfolioModuleBuilder.swift */,
-			);
-			path = Portfolio;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -501,9 +501,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-CryptoApp/Pods-CryptoApp-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-CryptoApp/Pods-CryptoApp-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
