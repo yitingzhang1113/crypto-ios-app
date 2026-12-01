@@ -16,6 +16,7 @@ class MainTabBarController: UITabBarController {
         viewControllers = [
             createNavigationController(viewController: CryptoListViewController(), title: "Crypto Coins", imageName: "bitcoinsign.circle"),
             createNavigationController(viewController: WatchlistModuleBuilder.build(), title: "Watchlist", imageName: "star.fill"),
+            createNavigationController(viewController: PortfolioModuleBuilder.build(), title: "Portfolio", imageName: "chart.pie.fill"),
             createNavigationController(viewController: NewsListViewController(), title: "Crypto News", imageName: "newspaper"),
         ]
     }

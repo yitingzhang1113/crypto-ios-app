@@ -92,7 +92,41 @@ final class CoreDataStack {
         chart.properties = [cCoinID, cInterval, cPointsData, cFetchedAt]
         chart.uniquenessConstraints = [[cCoinID, cInterval]]
 
-        model.entities = [watchlist, snapshot, chart]
+        // PaperAccount — single simulated cash account.
+        let account = NSEntityDescription()
+        account.name = "PaperAccount"
+        account.managedObjectClassName = NSStringFromClass(PaperAccount.self)
+        let aAccountID = attribute("accountID", .stringAttributeType)
+        let aCash = attribute("cashBalance", .decimalAttributeType, defaultValue: NSDecimalNumber.zero)
+        account.properties = [aAccountID, aCash]
+        account.uniquenessConstraints = [[aAccountID]]
+
+        // Position — one holding per coin.
+        let position = NSEntityDescription()
+        position.name = "Position"
+        position.managedObjectClassName = NSStringFromClass(Position.self)
+        let pCoinID = attribute("coinID", .stringAttributeType)
+        let pQuantity = attribute("quantity", .decimalAttributeType, defaultValue: NSDecimalNumber.zero)
+        let pAverageCost = attribute("averageCost", .decimalAttributeType, defaultValue: NSDecimalNumber.zero)
+        position.properties = [pCoinID, pQuantity, pAverageCost]
+        position.uniquenessConstraints = [[pCoinID]]
+
+        // PaperOrder — filled simulated orders, unique by clientOrderID.
+        let order = NSEntityDescription()
+        order.name = "PaperOrder"
+        order.managedObjectClassName = NSStringFromClass(PaperOrder.self)
+        let oClientID = attribute("clientOrderID", .stringAttributeType)
+        let oCoinID = attribute("coinID", .stringAttributeType)
+        let oSide = attribute("side", .stringAttributeType)
+        let oQuantity = attribute("quantity", .decimalAttributeType, defaultValue: NSDecimalNumber.zero)
+        let oPrice = attribute("price", .decimalAttributeType, defaultValue: NSDecimalNumber.zero)
+        let oAmount = attribute("amount", .decimalAttributeType, defaultValue: NSDecimalNumber.zero)
+        let oStatus = attribute("status", .stringAttributeType)
+        let oCreatedAt = attribute("createdAt", .dateAttributeType)
+        order.properties = [oClientID, oCoinID, oSide, oQuantity, oPrice, oAmount, oStatus, oCreatedAt]
+        order.uniquenessConstraints = [[oClientID]]
+
+        model.entities = [watchlist, snapshot, chart, account, position, order]
         return model
     }
 

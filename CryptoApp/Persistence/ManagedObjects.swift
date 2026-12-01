@@ -36,3 +36,35 @@ final class ChartCache: NSManagedObject {
     @NSManaged var pointsData: Data?
     @NSManaged var fetchedAt: Date
 }
+
+// MARK: - Paper trading
+
+/// The single simulated cash account. Money is stored as NSDecimalNumber and
+/// computed in Decimal to avoid binary floating-point rounding on currency.
+@objc(PaperAccount)
+final class PaperAccount: NSManagedObject {
+    @NSManaged var accountID: String
+    @NSManaged var cashBalance: NSDecimalNumber
+}
+
+/// A holding: quantity of a coin and its average cost basis per unit.
+@objc(Position)
+final class Position: NSManagedObject {
+    @NSManaged var coinID: String
+    @NSManaged var quantity: NSDecimalNumber
+    @NSManaged var averageCost: NSDecimalNumber
+}
+
+/// A filled simulated order. `clientOrderID` is unique so a resubmission of the
+/// same intended order is idempotent.
+@objc(PaperOrder)
+final class PaperOrder: NSManagedObject {
+    @NSManaged var clientOrderID: String
+    @NSManaged var coinID: String
+    @NSManaged var side: String
+    @NSManaged var quantity: NSDecimalNumber
+    @NSManaged var price: NSDecimalNumber
+    @NSManaged var amount: NSDecimalNumber
+    @NSManaged var status: String
+    @NSManaged var createdAt: Date
+}

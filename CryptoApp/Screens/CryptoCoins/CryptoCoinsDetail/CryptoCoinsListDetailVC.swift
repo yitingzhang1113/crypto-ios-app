@@ -167,6 +167,8 @@ class CryptoCoinsListDetailVC: UIViewController {
             sellButton, buyButton
         ])
         buttonStackView.spacing = 10
+        buyButton.addTarget(self, action: #selector(didTapBuy), for: .touchUpInside)
+        sellButton.addTarget(self, action: #selector(didTapSell), for: .touchUpInside)
         
         view.addSubview(itemsStackView)
         view.addSubview(priceChartView)
@@ -270,5 +272,25 @@ extension CryptoCoinsListDetailVC {
 
     func updateWatchButton(watched: Bool) {
         navigationItem.rightBarButtonItem?.image = UIImage(systemName: watched ? "star.fill" : "star")
+    }
+}
+
+// MARK: - Paper trading entry points
+
+extension CryptoCoinsListDetailVC {
+
+    @objc func didTapBuy() { openTrade(side: .buy) }
+    @objc func didTapSell() { openTrade(side: .sell) }
+
+    private func openTrade(side: OrderSide) {
+        guard let item = currentItem else { return }
+        let quote = TradeQuote(coinID: item.id,
+                               name: item.name,
+                               symbol: item.symbol,
+                               image: item.image,
+                               price: Decimal(item.currentPrice),
+                               capturedAt: Date())
+        let tradeVC = TradeModuleBuilder.build(quote: quote, side: side)
+        navigationController?.pushViewController(tradeVC, animated: true)
     }
 }

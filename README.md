@@ -1,85 +1,157 @@
 # CryptoTrack
 
-CryptoTrack is a cryptocurrency markets, watchlist, and **paper-trading** iOS app built with UIKit, RxSwift, and a modular VIPER architecture. It started as an open-source markets + news app (MVVM) and is being extended screen-by-screen into a fuller product that exercises the iOS stack end to end.
+CryptoTrack is a cryptocurrency tracking iOS application built with Swift, UIKit, and RxSwift. It provides market data, persistent watchlists, interactive price charts, cryptocurrency news, simulated (paper) trading, and portfolio tracking, with planned support for Apple Watch.
 
-> **Paper trading only.** All trading in this app is simulated — no real orders, funds, or exchange connectivity.
+The application combines reactive data flows, a repository layer for networking and persistence, and modular VIPER architecture for feature development.
 
-## Screens
+> **Paper trading only.** Trading features are planned and will use simulated balances and orders. No real funds or exchange execution are involved.
 
-| Screen | Status | Highlights |
+## Features
+
+| Screen | Status | Capabilities |
 | --- | --- | --- |
-| **Markets** | ✅ existing (pagination + request cancellation fixed) | UIKit + RxSwift, networked list with reactive star toggle |
-| **Watchlist** | ✅ new | Core Data persistence, VIPER module, drag-reorder, offline display |
-| **Coin Detail** | ✅ new | Self-drawn price chart (Core Graphics + Core Animation), scrub-to-inspect, 24H/7D range |
-| **Trade** (paper) | ◻︎ planned | VIPER, `Decimal` math, duplicate-safe simulated orders, Lottie feedback |
-| **Portfolio** | ◻︎ planned | Simulated balance, holdings value, unrealized P/L, order history |
-| **News** | ✅ existing | Kept from the original app |
-| **Apple Watch** | ◻︎ planned | SwiftUI watchlist snapshot synced via WatchConnectivity |
+| **Markets** | Available | Paginated market data, request cancellation, and reactive watchlist controls |
+| **Watchlist** | Available | Core Data persistence, drag-to-reorder, and offline quote display |
+| **Coin Detail** | Available | Custom price chart, scrub-to-inspect interaction, and 24-hour / 7-day ranges |
+| **News** | Available | Cryptocurrency news feed |
+| **Trade** | Available | Simulated market orders, `Decimal` arithmetic, duplicate-order protection, and success feedback |
+| **Portfolio** | Available | Simulated cash balance, holdings valuation, unrealized profit and loss, and order history |
+| **Apple Watch** | Planned | SwiftUI watchlist snapshots synchronized through WatchConnectivity |
 
-## Tech stack
+## Technology
 
-Swift · UIKit · Auto Layout · RxSwift / RxCocoa · Core Data · Core Graphics · Core Animation · Lottie · VIPER · watchOS / WatchConnectivity · Alamofire · Kingfisher
+| Area | Technologies |
+| --- | --- |
+| Language and interface | Swift, UIKit, Auto Layout |
+| Reactive programming | RxSwift, RxCocoa, RxDataSources |
+| Architecture | VIPER, MVVM, dependency injection, repositories |
+| Persistence | Core Data |
+| Chart rendering | Core Graphics, Core Animation |
+| Transaction feedback | Lottie (optional), Core Animation fallback |
+| Networking and images | Alamofire, Kingfisher |
+| Planned integrations | SwiftUI, watchOS, WatchConnectivity |
 
 ## Architecture
 
-- **VIPER** for new modules (Watchlist today; Markets/Detail/Trade/Portfolio to follow). View ↔ Presenter ↔ Interactor ↔ Entity ↔ Router, assembled by a `ModuleBuilder` with dependency injection.
-- **Repositories** own all persistence and networking. View controllers and presenters never touch Core Data or Alamofire directly.
-- **Core Data** stack (`CoreDataStack`) uses a programmatic `NSManagedObjectModel`. Background contexts handle writes; the main `viewContext` handles UI reads. Values cross context boundaries as IDs / plain structs, never as managed objects.
+CryptoTrack uses VIPER for the Watchlist, Trade, and Portfolio modules and MVVM for the Markets screen. Further modularization is planned for Markets and Coin Detail.
 
-### Core Data entities
+### Module composition
+
+VIPER modules separate responsibilities across View, Interactor, Presenter, Entity, and Router components. A `ModuleBuilder` assembles each module and injects its dependencies.
+
+### Data access
+
+Repositories encapsulate networking and persistence. View controllers and presenters interact with repository interfaces rather than accessing Alamofire or Core Data directly.
+
+### Persistence
+
+`CoreDataStack` configures a programmatic `NSManagedObjectModel`. Background contexts handle writes, while the main `viewContext` supports UI reads. Data crosses context boundaries through managed object IDs or plain Swift structures.
 
 | Entity | Key fields | Purpose |
 | --- | --- | --- |
-| `WatchlistItem` | `coinID`, `addedAt`, `sortOrder` | Saved coins and their order (unique per `coinID`) |
-| `QuoteSnapshot` | `coinID`, `name`, `symbol`, `image`, `price`, `change24h`, `fetchedAt` | Last known quote for offline / cold-start display |
-| `ChartCache` | `coinID`, `interval`, `pointsData`, `fetchedAt` | Cached chart point series (used once the self-drawn chart lands) |
+| `WatchlistItem` | `coinID`, `addedAt`, `sortOrder` | Stores saved coins and their display order, with a uniqueness constraint on `coinID` |
+| `QuoteSnapshot` | `coinID`, `name`, `symbol`, `image`, `price`, `change24h`, `fetchedAt` | Stores the latest available quote for offline display and initial loading |
+| `ChartCache` | `coinID`, `interval`, `pointsData`, `fetchedAt` | Defines storage for cached chart series |
+| `PaperAccount` | `accountID`, `cashBalance` | Single simulated cash account (seeded with $100,000) |
+| `Position` | `coinID`, `quantity`, `averageCost` | A holding and its average cost basis, unique per `coinID` |
+| `PaperOrder` | `clientOrderID`, `coinID`, `side`, `quantity`, `price`, `amount`, `status`, `createdAt` | Filled simulated orders; unique `clientOrderID` enables idempotent submission |
 
-## Engineering notes / fixes
+## Engineering Details
 
-- **Pagination** — the markets endpoint now sends a real `page` with a fixed `per_page`, and the view model appends pages (`scan`) instead of refetching an ever-growing `per_page` list.
-- **Request cancellation** — `NetworkService.request` cancels the in-flight Alamofire request on dispose, and the markets view model uses `flatMapLatest`, so a newer request can no longer be overwritten by a stale response.
-- **Duplicate-safe watchlist** — adds are guarded by a fetch plus a Core Data uniqueness constraint; the star state stays in sync across Markets, Coin Detail, and the Watchlist tab via a shared reactive set of watched coin IDs.
-- **Self-drawn chart** — `PriceChartView` replaces the Charts dependency. Core Animation strokes/fades the curve (`CAShapeLayer` + `CABasicAnimation`); Core Graphics draws the grid and the scrub crosshair + value readout. Pure geometry (coordinate mapping, width-based downsampling, nearest-point lookup) lives in `ChartGeometry` and handles empty / single-point / flat series. Reduce Motion disables the animations.
+### Pagination
 
-## Getting started
+Market requests use an explicit `page` parameter and a fixed `per_page` value. The Markets view model accumulates results with RxSwift’s `scan` operator to support incremental loading.
 
-Dependencies are managed with CocoaPods (no `Pods/` is checked in):
+### Request lifecycle
 
-```
-pod init
-```
+Disposing a `NetworkService.request` subscription cancels its underlying Alamofire request. The Markets view model uses `flatMapLatest` to switch to the latest request and prevent superseded responses from updating the interface.
 
-Add to the `Podfile`:
+### Watchlist consistency
+
+Watchlist additions use an existence check and a Core Data uniqueness constraint to prevent duplicate entries. A shared reactive set of watched coin IDs synchronizes selection state across Markets, Coin Detail, and Watchlist.
+
+### Custom chart rendering
+
+`PriceChartView` renders price history using Core Graphics and Core Animation:
+
+- `CAShapeLayer` and `CABasicAnimation` animate the price curve.
+- Core Graphics draws the grid, inspection crosshair, and value readout.
+- `ChartGeometry` handles coordinate mapping, width-based downsampling, and nearest-point lookup.
+- Empty, single-point, and constant-price series are supported.
+- Animations respect the system’s Reduce Motion setting.
+
+### Simulated trading
+
+`TradingRepository` applies each order on a single dedicated background context so a fill is all-or-nothing:
+
+- Cash, position, and order rows are written in one `save`; any failure rolls back and leaves balances untouched.
+- Money and quantities are computed in `Decimal` to avoid binary floating-point rounding.
+- A resubmitted `clientOrderID` returns the existing result, so a double-tap cannot double-charge.
+- Insufficient funds, insufficient holdings, and stale quotes block the fill before any mutation.
+- On success, `TransactionSuccessView` plays a one-shot confirmation — Lottie when `lottie-ios` and a `success.json` are present, otherwise a Core Animation checkmark. All trade surfaces are labelled PAPER TRADING.
+
+### Portfolio valuation
+
+`PortfolioInteractor` joins holdings with the latest cached quote to compute market value and unrealized P/L, falling back to average cost when no recent price is cached.
+
+## Getting Started
+
+Dependencies are managed with CocoaPods. The `Pods/` directory is excluded from version control.
+
+### 1. Configure dependencies
+
+Ensure the application target in your `Podfile` includes:
 
 ```ruby
 pod 'RxSwift', '6.5.0'
 pod 'RxCocoa', '6.5.0'
-pod 'RxDataSources'   # provides Differentiator, imported by the networking layer
+pod 'RxDataSources'
 pod 'Kingfisher'
 pod 'Alamofire'
 ```
 
-> The `Charts` pod is no longer required — the price chart is drawn in-house with Core Graphics + Core Animation (`CustomViews/Charts/PriceChartView.swift`).
+`RxDataSources` provides the `Differentiator` module used by the networking layer.
 
-Then:
+Price charts are rendered by `CustomViews/Charts/PriceChartView.swift`; the `Charts` pod is not required.
 
-```
+### 2. Install dependencies
+
+```bash
 pod install
+```
+
+### 3. Configure the news API
+
+Obtain an API key from [NewsAPI](https://newsapi.org) and replace `YOUR_NEWSAPI_KEY` in:
+
+```text
+CryptoApp/Networking/NewsAPI.swift
+```
+
+The repository does not include an active API key.
+
+### 4. Open the workspace
+
+```bash
 open CryptoApp.xcworkspace
 ```
 
-## APIs
+Build and run the application from Xcode.
 
-- Crypto: <https://www.coingecko.com> (no key required)
-- News: <https://newsapi.org> — the News screen needs a key. Get a free one and paste it into `apiKey` in `CryptoApp/Networking/NewsAPI.swift` (replacing `YOUR_NEWSAPI_KEY`). The repo intentionally does not ship a live key.
+## Data Sources
 
-## Credits
+| Service | Usage |
+| --- | --- |
+| [CoinGecko](https://www.coingecko.com) | Cryptocurrency market data and price history |
+| [NewsAPI](https://newsapi.org) | Cryptocurrency news; requires an API key |
 
-Based on the original open-source `CryptoApp` by Serkan Kara. The gallery below shows the original markets/news UI; watchlist and later screens are new.
+## Screenshots
 
-## Gallery
+<img width="1135" alt="CryptoTrack market and news interface" src="https://user-images.githubusercontent.com/83357398/168426717-8ce0e5aa-ed17-42b0-ba7f-3cd136871cdb.png">
 
-<img width="1135" alt="Screen Shot 2022-05-14 at 15 01 47" src="https://user-images.githubusercontent.com/83357398/168426717-8ce0e5aa-ed17-42b0-ba7f-3cd136871cdb.png">
-<img width="1135" alt="Screen Shot 2022-05-14 at 15 01 55" src="https://user-images.githubusercontent.com/83357398/168426723-931ff7f0-9b15-46c9-a3b2-adbd5aaf4fbf.png">
-<img width="1135" alt="Screen Shot 2022-05-14 at 15 01 04" src="https://user-images.githubusercontent.com/83357398/168426727-7e849eb7-907d-4cbb-9891-41d4d5608280.png">
-<img width="1135" alt="Screen Shot 2022-05-14 at 15 02 06" src="https://user-images.githubusercontent.com/83357398/168426732-d9f3649a-2e27-4e96-aba6-9a75233f5231.png">
+<img width="1135" alt="CryptoTrack application preview" src="https://user-images.githubusercontent.com/83357398/168426723-931ff7f0-9b15-46c9-a3b2-adbd5aaf4fbf.png">
+
+<img width="1135" alt="CryptoTrack market data interface" src="https://user-images.githubusercontent.com/83357398/168426727-7e849eb7-907d-4cbb-9891-41d4d5608280.png">
+
+<img width="1135" alt="CryptoTrack news interface" src="https://user-images.githubusercontent.com/83357398/168426732-d9f3649a-2e27-4e96-aba6-9a75233f5231.png">
+
