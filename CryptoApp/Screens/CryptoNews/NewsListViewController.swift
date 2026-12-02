@@ -92,8 +92,6 @@ class NewsListViewController: UIViewController, UIScrollViewDelegate {
             .observe(on: MainScheduler.instance)
             .bind(to: activityIndicatorView.rx.isAnimating)
             .disposed(by: disposeBag)
-        
-        viewModel.loadPageTrigger.onNext(())
 
         viewModel.cryptoNews.bind(to: newsTableView.rx.items(cellIdentifier: NewsListCell.reusId, cellType: NewsListCell.self)) { index, item, cell in
             cell.newsImageView.setImage(imageUrl: item.urlToImage)
@@ -133,5 +131,9 @@ class NewsListViewController: UIViewController, UIScrollViewDelegate {
         newsTableView.rx.reachedBottom
             .bind(to: viewModel.loadNextPageTrigger)
             .disposed(by: disposeBag)
+
+        // Trigger the initial load last, so the error/items subscriptions above
+        // are attached first (errorMessage is a non-replaying relay).
+        viewModel.loadPageTrigger.onNext(())
     }
 }
